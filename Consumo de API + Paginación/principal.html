@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex — API + Paginación</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="header-led"></div>
+    <div>
+      <div class="header-title">Pokédex</div>
+      <div class="header-sub">API Consumption + Pagination</div>
+    </div>
+  </header>
+
+  <!-- ── CONTROLES ── -->
+  <div class="controls-bar">
+    <div class="control-group">
+      <span class="control-label">Por página</span>
+      <select id="per-page-select">
+        <option value="10">10</option>
+        <option value="20" selected>20</option>
+        <option value="40">40</option>
+        <option value="60">60</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <span class="control-label">Saltar de</span>
+      <select id="jump-select">
+        <option value="1">1 en 1</option>
+        <option value="2">2 en 2</option>
+        <option value="5" selected>5 en 5</option>
+        <option value="10">10 en 10</option>
+      </select>
+    </div>
+    <div class="page-info" id="page-info">—</div>
+  </div>
+
+  <!-- ── CONTENIDO PRINCIPAL ── -->
+  <main>
+    <div id="loading">
+      <div class="spinner"></div>
+      <div class="loading-text">Cargando...</div>
+    </div>
+    <div id="error-msg">
+      <div class="err-icon">⚠️</div>
+      <div id="error-text">Error al conectar con la API.</div>
+    </div>
+    <div id="grid"></div>
+    <div class="paginacion-wrap">
+      <div class="paginacion" id="pagination"></div>
+    </div>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="paginacion.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
